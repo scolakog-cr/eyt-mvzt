@@ -1,0 +1,66 @@
+data_sources:
+  resmi_gazete:
+    base_url: "https://www.resmigazete.gov.tr"
+    update_frequency: "daily"
+    description: "Resmi Gazete - Türkiye Cumhuriyeti'nin resmi yayın organı"
+
+  mevzuat_gov:
+    base_url: "https://www.mevzuat.gov.tr"
+    update_frequency: "daily"
+    description: "T.C. Mevzuat Bilgi Sistemi"
+
+  saglik_gov:
+    base_url: "https://shgm.saglik.gov.tr"
+    update_frequency: "weekly"
+    description: "Sağlık Hizmetleri Genel Müdürlüğü"
+
+search_keywords:
+  - "Sağlık Bakanlığı"
+  - "sağlık kuruluşları"
+  - "tıbbi"
+  - "hasta"
+  - "tabip"
+  - "yönetmelik"
+  - "ambulans"
+  - "acil sağlık"
+  - "tıbbi atık"
+  - "eczane"
+  - "hekim"
+  - "hemşire"
+  - "sağlık personeli"
+  - "özel hastane"
+  - "kamu hastanesi"
+
+document_types:
+  law:
+    folder: "laws"
+    priority: 1
+    description: "Kanunlar - TBMM tarafından çıkarılan temel mevzuat"
+
+  regulation:
+    folder: "regulations"
+    priority: 2
+    description: "Yönetmelikler - Bakanlıklar tarafından çıkarılan düzenleyici işlemler"
+
+  circular:
+    folder: "circulars"
+    priority: 3
+    description: "Genelgeler - Genel uygulama esaslarını belirten yazılar"
+
+  communique:
+    folder: "communiques"
+    priority: 4
+    description: "Tebliğler - Belirli konularda açıklama yapan resmi yazılar"
+
+  guideline:
+    folder: "guidelines"
+    priority: 5
+    description: "Kılavuzlar ve Standartlar"
+
+quality_settings:
+  max_document_age_days: 90
+  check_frequency: "weekly"
+  compliance_levels:
+    - "high"
+    - "medium"
+    - "low"
