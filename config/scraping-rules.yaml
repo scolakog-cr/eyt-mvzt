@@ -1,0 +1,85 @@
+scraping_rules:
+  resmi_gazete:
+    rate_limit:
+      requests_per_second: 1
+      retry_attempts: 3
+      backoff_factor: 2
+
+    selectors:
+      issue_list: "div.gazeteler a"
+      document_title: "div.baslik"
+      document_content: "div.icerik"
+      pdf_link: "a[href$='.pdf']"
+
+    filters:
+      health_related: true
+      exclude_patterns:
+        - "ihale"
+        - "atama"
+        - "tayın"
+
+  mevzuat_gov:
+    rate_limit:
+      requests_per_second: 2
+      retry_attempts: 3
+      backoff_factor: 2
+
+    selectors:
+      search_results: "div.mevzuat-item"
+      document_title: "h3.baslik"
+      document_content: "div.mevzuat-icerik"
+      metadata: "div.resmi-gazete-bilgi"
+
+    search_parameters:
+      regulation_type: "7"  # Yönetmelik
+      law_type: "3"  # Kanun
+      communique_type: "9"  # Tebliğ
+
+  pdf_processing:
+    ocr_enabled: false  # OCR devre dışı (gerekirse tesseract ile aktif edilebilir)
+    extract_images: false
+    preserve_formatting: true
+
+    text_cleaning:
+      remove_headers: true
+      remove_footers: true
+      remove_page_numbers: true
+      normalize_whitespace: true
+
+  content_extraction:
+    chapters:
+      pattern: "(BİRİNCİ|İKİNCİ|ÜÇÜNCÜ|DÖRDÜNCÜ|BEŞİNCİ|ALTINCI|YEDİNCİ|SEKİZİNCİ|DOKUZUNCU|ONUNCU)\\s+BÖLÜM"
+
+    articles:
+      pattern: "MADDE\\s+(\\d+)"
+
+    paragraphs:
+      pattern: "\\((\\d+)\\)"
+
+    references:
+      laws: "(\\d{4})\\s+sayılı"
+      regulations: "(\\d{1,2}/\\d{1,2}/\\d{4})\\s+tarihli\\s+ve\\s+(\\d+)\\s+sayılı.*?Yönetmelik"
+      articles: "(\\d+)\\s+inci\\s+madde"
+
+error_handling:
+  log_level: "INFO"
+  log_file: "data/logs/scraping.log"
+
+  error_actions:
+    network_error:
+      action: "retry"
+      max_retries: 3
+
+    parse_error:
+      action: "log_and_continue"
+
+    rate_limit_error:
+      action: "backoff_and_retry"
+      backoff_seconds: 60
+
+caching:
+  enabled: true
+  cache_dir: "data/cache"
+  cache_ttl_hours: 24
+  cache_pdf: true
+  cache_html: true

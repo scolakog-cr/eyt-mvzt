@@ -1,0 +1,63 @@
+name: Günlük Mevzuat Güncellemesi
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # Her gün saat 02:00'de çalış (UTC)
+  workflow_dispatch:  # Manuel tetikleme için
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run daily update
+      run: |
+        cd scripts
+        python main.py --daily-update
+
+    - name: Check for changes
+      id: verify_diff
+      run: |
+        git diff --quiet . || echo "changed=true" >> $GITHUB_OUTPUT
+
+    - name: Commit changes
+      if: steps.verify_diff.outputs.changed == 'true'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add -A
+        git commit -m "🤖 Günlük güncelleme: $(date +'%Y-%m-%d %H:%M')"
+
+    - name: Push changes
+      if: steps.verify_diff.outputs.changed == 'true'
+      uses: ad-m/github-push-action@master
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ github.ref }}
+
+    - name: Create summary
+      if: steps.verify_diff.outputs.changed == 'true'
+      run: |
+        echo "### Günlük Güncelleme Başarılı ✅" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "Tarih: $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "Değişiklikler commit edildi ve push yapıldı." >> $GITHUB_STEP_SUMMARY

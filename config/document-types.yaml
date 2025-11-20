@@ -1,0 +1,149 @@
+regulations:
+  - name: "Ayakta Teşhis ve Tedavi Yapılan Özel Sağlık Kuruluşları Hakkında Yönetmelik"
+    folder: "ayakta-teshis-tedavi"
+    keywords: ["ayakta", "teşhis", "tedavi", "poliklinik"]
+    importance: "high"
+    resmi_gazete: "2008/26797"
+
+  - name: "Tıbbi Atıkların Kontrolü Yönetmeliği"
+    folder: "tibbi-atiklar-kontrolu"
+    keywords: ["tıbbi atık", "atık kontrolü", "enfeksiyon"]
+    importance: "high"
+    resmi_gazete: "2017/29959"
+
+  - name: "Ambulans ve Acil Bakım Teknikerleri ile Acil Tıp Teknisyenlerinin Çalışma Usul ve Esaslarına Dair Yönetmelik"
+    folder: "ambulans-hizmetleri"
+    keywords: ["ambulans", "acil taşıma", "112"]
+    importance: "high"
+    resmi_gazete: "2009/27378"
+
+  - name: "Eczacılar ve Eczaneler Hakkında Yönetmelik"
+    folder: "eczacilar-eczaneler"
+    keywords: ["eczane", "eczacı", "ilaç"]
+    importance: "high"
+    resmi_gazete: "2004/25381"
+
+  - name: "Acil Sağlık Hizmetleri Yönetmeliği"
+    folder: "acil-saglik-hizmetleri"
+    keywords: ["acil", "112", "acil servis"]
+    importance: "high"
+    resmi_gazete: "2000/23999"
+
+  - name: "Yabancı Sağlık Meslek Mensuplarının Türkiye'de Özel Sağlık Kuruluşlarında Çalışma Usul ve Esaslarına Dair Yönetmelik"
+    folder: "yabanci-saglik-personeli"
+    keywords: ["yabancı", "sağlık personeli", "çalışma izni"]
+    importance: "medium"
+    resmi_gazete: "2011/27916"
+
+  - name: "Özel Hastaneler Yönetmeliği"
+    folder: "ozel-hastaneler"
+    keywords: ["özel hastane", "ruhsat", "lisans"]
+    importance: "high"
+    resmi_gazete: "2002/24997"
+
+  - name: "Sağlık Kuruluşları Ruhsatlandırma Yönetmeliği"
+    folder: "saglik-tesisleri-ruhsatlandirma"
+    keywords: ["ruhsat", "açılış izni", "lisans"]
+    importance: "high"
+    resmi_gazete: "2010/27571"
+
+  - name: "Sağlık Hizmetlerinin Yürütülmesi Hakkında Yönetmelik"
+    folder: "saglik-hizmetleri-yurutulmesi"
+    keywords: ["sağlık hizmeti", "kalite", "akreditasyon"]
+    importance: "high"
+    resmi_gazete: "2010/27591"
+
+  - name: "Sertifikalı Eğitim Yönetmeliği"
+    folder: "sertifikali-egitim"
+    keywords: ["sertifika", "eğitim", "sürekli mesleki gelişim"]
+    importance: "medium"
+    resmi_gazete: "2013/28690"
+
+laws:
+  - number: "1219"
+    name: "Tababet ve Şuabatı San'atlarının Tarzı İcrasına Dair Kanun"
+    folder: "1219-tababet-kanunu"
+    date: "1928-04-11"
+    importance: "critical"
+    description: "Türkiye'de tıp mesleğinin icrasına ilişkin temel kanun"
+
+  - number: "3359"
+    name: "Sağlık Hizmetleri Temel Kanunu"
+    folder: "3359-saglik-hizmetleri-temel"
+    date: "1987-05-07"
+    importance: "critical"
+    description: "Sağlık hizmetlerinin düzenlenmesine ilişkin temel kanun"
+
+  - number: "3153"
+    name: "Tıbbi Radyoloji, Radyoterapi ve Nükleer Tıp Hizmetlerinin Yürütülmesine İlişkin Kanun"
+    folder: "3153-radyoloji-fizyoterapi"
+    date: "1937-03-17"
+    importance: "high"
+    description: "Radyoloji ve ilgili hizmetlerin düzenlenmesi"
+
+  - number: "5510"
+    name: "Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu"
+    folder: "5510-sosyal-sigortalar"
+    date: "2006-05-31"
+    importance: "critical"
+    description: "Genel sağlık sigortası ve sosyal güvenlik sistemi"
+
+  - number: "6698"
+    name: "Kişisel Verilerin Korunması Kanunu"
+    folder: "6698-kisisel-verilerin-korunmasi"
+    date: "2016-03-24"
+    importance: "critical"
+    description: "Hasta verilerinin korunması ve KVKK uyumluluğu"
+
+  - number: "5070"
+    name: "Elektronik İmza Kanunu"
+    folder: "5070-elektronik-imza"
+    date: "2004-01-23"
+    importance: "high"
+    description: "Elektronik reçete ve dijital işlemler için temel"
+
+  - number: "663"
+    name: "Sağlık Bakanlığı ve Bağlı Kuruluşlarının Teşkilat ve Görevleri Hakkında Kanun Hükmünde Kararname"
+    folder: "663-saglik-bakanligi-teskilat"
+    date: "2011-11-02"
+    importance: "critical"
+    description: "Sağlık Bakanlığı'nın teşkilat yapısı"
+
+circulars:
+  categories:
+    - name: "COVID-19 Genelgeleri"
+      folder: "covid-19"
+      importance: "high"
+
+    - name: "Kalite Standartları Genelgeleri"
+      folder: "kalite-standartlari"
+      importance: "medium"
+
+    - name: "Finansman Genelgeleri"
+      folder: "finansman"
+      importance: "medium"
+
+communiques:
+  categories:
+    - name: "SUT Tebliğleri"
+      folder: "sut"
+      description: "Sağlık Uygulama Tebliği"
+      importance: "critical"
+
+    - name: "Fiyat Tebliğleri"
+      folder: "fiyat"
+      description: "İlaç ve tıbbi malzeme fiyatları"
+      importance: "high"
+
+guidelines:
+  - name: "TUSKA Standartları"
+    folder: "tuska-standartlari"
+    description: "Türkiye Sağlık Kuruluşları Akreditasyon Standartları"
+    importance: "high"
+    source: "https://www.tuska.org.tr"
+
+  - name: "Bakanlık Kılavuzları"
+    folder: "bakanlık-kilavuzlari"
+    description: "Sağlık Bakanlığı tarafından yayınlanan uygulama kılavuzları"
+    importance: "high"
+    source: "https://shgm.saglik.gov.tr"

@@ -1,0 +1,119 @@
+name: Haftalık Tam Tarama ve Uyumluluk Kontrolü
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'  # Her Pazar saat 03:00'de (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  full-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run compliance check
+      run: |
+        cd scripts
+        python main.py --check-compliance
+
+    - name: Run relationship analysis
+      run: |
+        cd scripts
+        python main.py --analyze
+
+    - name: Generate weekly report
+      run: |
+        cat > weekly-report-$(date +'%Y-%m-%d').md << 'EOF'
+        # Haftalık Sistem Raporu - $(date +'%Y-%m-%d')
+
+        ## Özet
+        - Tarih: $(date +'%Y-%m-%d %H:%M')
+        - Kontrol Tipi: Tam Tarama ve Uyumluluk Kontrolü
+
+        ## Uyumluluk Raporu
+        EOF
+
+        if [ -f data/compliance-report.md ]; then
+          cat data/compliance-report.md >> weekly-report-$(date +'%Y-%m-%d').md
+        fi
+
+        echo "" >> weekly-report-$(date +'%Y-%m-%d').md
+        echo "## İlişki Analizi" >> weekly-report-$(date +'%Y-%m-%d').md
+
+        if [ -f cross-references/dependency-graph.md ]; then
+          cat cross-references/dependency-graph.md >> weekly-report-$(date +'%Y-%m-%d').md
+        fi
+
+    - name: Check for changes
+      id: verify_diff
+      run: |
+        git diff --quiet . || echo "changed=true" >> $GITHUB_OUTPUT
+
+    - name: Commit changes
+      if: steps.verify_diff.outputs.changed == 'true'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add -A
+        git commit -m "📊 Haftalık rapor: $(date +'%Y-%m-%d')"
+
+    - name: Push changes
+      if: steps.verify_diff.outputs.changed == 'true'
+      uses: ad-m/github-push-action@master
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ github.ref }}
+
+    - name: Check for compliance issues
+      id: check_issues
+      run: |
+        if [ -f data/compliance-report.md ]; then
+          high_issues=$(grep -c "high" data/compliance-report.md || echo "0")
+          echo "high_issues=$high_issues" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Create issue for high priority problems
+      if: steps.check_issues.outputs.high_issues != '0'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const report = fs.readFileSync('data/compliance-report.md', 'utf8');
+
+          github.rest.issues.create({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            title: `⚠️ Yüksek Öncelikli Uyumluluk Sorunları - ${new Date().toISOString().split('T')[0]}`,
+            body: `## Otomatik Uyumluluk Kontrolü\n\nHaftalık taramada yüksek öncelikli sorunlar tespit edildi.\n\n${report}`,
+            labels: ['compliance', 'high-priority']
+          });
+
+    - name: Create summary
+      run: |
+        echo "### Haftalık Tam Tarama Tamamlandı ✅" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "Tarih: $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+
+        if [ -f data/compliance-report.md ]; then
+          echo "#### Uyumluluk Durumu" >> $GITHUB_STEP_SUMMARY
+          grep "Toplam Sorun:" data/compliance-report.md >> $GITHUB_STEP_SUMMARY || true
+        fi
